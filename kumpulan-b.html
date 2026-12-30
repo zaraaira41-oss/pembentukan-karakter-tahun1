@@ -74,7 +74,7 @@
     </div>
   </section>
 </main>
-<footer class="text-center text-xs text-ink/70 pb-6 px-4">Aktiviti dan ilustrasi ialah bahan tambahan guru. Kod amalan merujuk Modul Bimbingan Guru KP2027, KPM, dan ayat amalan diringkaskan. Bukan produk rasmi KPM.</footer>
+<footer class="text-center text-xs text-ink/70 pb-6 px-4">Aktiviti dan ilustrasi ialah bahan tambahan guru. Kod amalan merujuk Modul Bimbingan Guru KP2027, KPM, dan ayat amalan diringkaskan. Bukan produk rasmi KPM. Jumlah lawatan dan PDF dikira tanpa nama melalui GoatCounter.</footer>
 </div>
 
 <dialog id="modal" class="kad bg-white p-0 w-[min(760px,94vw)] max-h-[92vh] text-ink" aria-labelledby="mT">
@@ -343,7 +343,7 @@ async function janaPdf(r,output){
 }
 async function muatTurun(r,btn){
   const t=btn.textContent; btn.disabled=true; btn.textContent='⏳ Menjana PDF...';
-  try{await janaPdf(r,'simpan');status('PDF telah dijana. Semak folder muat turun.',true)}
+  try{await janaPdf(r,'simpan');window.hitung?.('jana-pdf-b','Jana PDF B',true);status('PDF telah dijana. Semak folder muat turun.',true)}
   catch(e){status('PDF gagal dijana: '+e.message,false)}
   finally{btn.disabled=false;btn.textContent=t}
 }
@@ -442,4 +442,6 @@ kepala(); lukisRekod();
   pergi(44);
 })();
 </script>
-</body></html>
+<script>/* Pengira lawatan tanpa nama. Hanya nama halaman dan sumber pautan dihantar. */
+window.hitung=(p,t,e)=>{if(!location.hostname.endsWith('.github.io'))return;const r=document.referrer.includes(location.hostname)?'':document.referrer;const u='https://zakiran.goatcounter.com/count?p='+encodeURIComponent(p)+'&t='+encodeURIComponent(t)+(e?'&e=true':'&r='+encodeURIComponent(r))+'&rnd='+Math.random().toString(36).slice(2);(window._h=window._h||[]).push(Object.assign(new Image(),{src:u}))};
+hitung('/kumpulan-b','Kumpulan B');</script></body></html>
